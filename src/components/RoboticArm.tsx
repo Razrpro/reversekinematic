@@ -12,7 +12,7 @@ interface RoboticArmProps {
 }
 
 const RoboticArm: React.FC<RoboticArmProps> = ({
-  segmentLengths = [80, 70, 60, 50, 40], // 5 сегментов разной длины
+  segmentLengths = [100, 80, 60, 50, 40], // 5 сегментов более подходящей длины
   basePosition,
   strokeWidth = 8,
   baseColor = '#2c3e50',
@@ -96,15 +96,15 @@ const RoboticArm: React.FC<RoboticArmProps> = ({
     let currentPos = actualBasePosition;
     
     segments.forEach((segment: ArmSegment, index: number) => {
-      const endX = currentPos.x + Math.cos(segment.angle) * segment.length;
-      const endY = currentPos.y + Math.sin(segment.angle) * segment.length;
+      const endX = segment.position.x + Math.cos(segment.angle) * segment.length;
+      const endY = segment.position.y + Math.sin(segment.angle) * segment.length;
 
       // Рисование сегмента
       ctx.strokeStyle = armColor;
       ctx.lineWidth = strokeWidth * (1 - index * 0.15); // Уменьшение толщины к концу
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(currentPos.x, currentPos.y);
+      ctx.moveTo(segment.position.x, segment.position.y);
       ctx.lineTo(endX, endY);
       ctx.stroke();
 
@@ -112,7 +112,7 @@ const RoboticArm: React.FC<RoboticArmProps> = ({
       ctx.fillStyle = jointColor;
       const jointRadius = (strokeWidth / 2) * (1 - index * 0.1);
       ctx.beginPath();
-      ctx.arc(currentPos.x, currentPos.y, jointRadius, 0, Math.PI * 2);
+      ctx.arc(segment.position.x, segment.position.y, jointRadius, 0, Math.PI * 2);
       ctx.fill();
 
       currentPos = { x: endX, y: endY };
