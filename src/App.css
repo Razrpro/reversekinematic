@@ -18,37 +18,44 @@
   position: fixed;
   top: 20px;
   left: 20px;
-  background: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(52, 73, 94, 0.9));
   color: white;
-  padding: 20px;
-  border-radius: 10px;
-  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
   z-index: 1000;
-  max-width: 300px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .info-panel h1 {
-  margin: 0 0 10px 0;
-  font-size: 1.5em;
-  color: #3498db;
+  margin: 0 0 15px 0;
+  font-size: 1.6em;
+  background: linear-gradient(45deg, #3498db, #5dade2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
 }
 
 .info-panel p {
-  margin: 10px 0;
-  font-size: 0.9em;
-  opacity: 0.9;
+  margin: 12px 0;
+  font-size: 0.95em;
+  opacity: 0.95;
+  line-height: 1.4;
 }
 
 .controls {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(52, 152, 219, 0.3);
 }
 
 .controls small {
-  color: #bdc3c7;
-  font-size: 0.8em;
+  color: #5dade2;
+  font-size: 0.85em;
+  font-weight: 500;
 }
 
 body {
